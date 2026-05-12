@@ -1,0 +1,132 @@
+.section {
+  position: relative;
+  background: var(--ink);
+  color: var(--sand);
+  padding: 140px 0 160px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.bgImage {
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.92) brightness(0.72);
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 48, 38, 0.38) 0%, rgba(16, 48, 38, 0.22) 50%, rgba(16, 48, 38, 0.52) 100%),
+    radial-gradient(80% 60% at 50% 50%, transparent, rgba(16, 48, 38, 0.18));
+}
+
+.inner {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.italic {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.sub {
+  font-size: var(--fs-lead);
+  color: rgba(237, 229, 218, 0.78);
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 30px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: var(--r-pill);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.primary:hover {
+  background: var(--sand);
+  transform: translateY(-1px);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 18px 26px;
+  border: 1px solid rgba(237, 229, 218, 0.4);
+  color: var(--sand);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: var(--r-pill);
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.secondary:hover {
+  background: rgba(237, 229, 218, 0.08);
+  border-color: var(--sand);
+}
+
+.note {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 218, 0.65);
+  font-weight: 500;
+}
+.noteDot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: relative;
+}
+.noteDot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.4;
+  animation: pulseDot 2.4s var(--ease-out) infinite;
+}
